@@ -1,0 +1,51 @@
+# ---- OS ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- IDE / Editor ----
+.vscode/
+.idea/
+*.code-workspace
+
+# ---- Godot ----
+.import/
+.export/
+export_presets.cfg
+import_presets.cfg
+*.import
+*.imported
+# C# / Mono builds
+.mono/
+
+# Editor/user settings (avoid committing local editor state)
+.godot/
+
+# Backup/temp
+*~
+*.tmp
+*.bak
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ---- Build / compiled ----
+build/
+bin/
+obj/
+*.o
+*.obj
+*.dll
+*.pdb
+
+# Logs
+*.log
+
+# Other
+# Windows thumbnail cache
+ehthumbs.db
+# Godot 4+ specific ignores
+.godot/
+/android/

@@ -1,0 +1,184 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.07, 0.12, 0.12, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.831, 0.773, 0.663, 0.45)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.10, 0.18, 0.18, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.831, 0.773, 0.663, 0.60)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.16, 0.28, 0.28, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.831, 0.773, 0.663, 1.0)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_quit_normal"]
+bg_color = Color(0.12, 0.08, 0.08, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.75, 0.40, 0.40, 0.60)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_quit_hover"]
+bg_color = Color(0.22, 0.10, 0.10, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.90, 0.40, 0.40, 1.0)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 50
+script = ExtResource("1")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Overlay" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.62)
+mouse_filter = 0
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/Center"]
+custom_minimum_size = Vector2(340, 0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Root/Center/Panel"]
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBox" type="VBoxContainer" parent="Root/Center/Panel/Margin"]
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Root/Center/Panel/Margin/VBox"]
+layout_mode = 2
+text = "MENU"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.831, 0.773, 0.663, 1)
+
+[node name="Separator" type="HSeparator" parent="Root/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/separator_color = Color(0.831, 0.773, 0.663, 0.25)
+
+[node name="ResumeBtn" type="Button" parent="Root/Center/Panel/Margin/VBox"]
+layout_mode = 2
+text = "> Reprendre"
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_normal")
+theme_override_colors/font_color = Color(0.831, 0.773, 0.663, 1)
+theme_override_colors/font_hover_color = Color(1.0, 0.95, 0.80, 1)
+theme_override_font_sizes/font_size = 17
+
+[node name="SettingsBtn" type="Button" parent="Root/Center/Panel/Margin/VBox"]
+layout_mode = 2
+text = "⚙  Paramètres"
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_normal")
+theme_override_colors/font_color = Color(0.831, 0.773, 0.663, 1)
+theme_override_colors/font_hover_color = Color(1.0, 0.95, 0.80, 1)
+theme_override_font_sizes/font_size = 17
+
+[node name="MainMenuBtn" type="Button" parent="Root/Center/Panel/Margin/VBox"]
+layout_mode = 2
+text = "↩  Menu principal"
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_normal")
+theme_override_colors/font_color = Color(0.831, 0.773, 0.663, 1)
+theme_override_colors/font_hover_color = Color(1.0, 0.95, 0.80, 1)
+theme_override_font_sizes/font_size = 17
+
+[node name="QuitBtn" type="Button" parent="Root/Center/Panel/Margin/VBox"]
+layout_mode = 2
+text = "x  Quitter le jeu"
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_quit_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_quit_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_quit_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_quit_normal")
+theme_override_colors/font_color = Color(0.85, 0.50, 0.50, 1)
+theme_override_colors/font_hover_color = Color(1.0, 0.60, 0.60, 1)
+theme_override_font_sizes/font_size = 17
+
+[connection signal="pressed" from="Root/Center/Panel/Margin/VBox/ResumeBtn" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Root/Center/Panel/Margin/VBox/SettingsBtn" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Root/Center/Panel/Margin/VBox/MainMenuBtn" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="Root/Center/Panel/Margin/VBox/QuitBtn" to="." method="_on_quit_pressed"]
